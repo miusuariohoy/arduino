@@ -1,31 +1,32 @@
 # Arduino · Electrónica y Robótica
 
 Sitio de Arduino Uno con guía de Teoría, esquemas de conexión en cada tema,
-19 actividades con capturas de Tinkercad y fotos de circuitos reales,
-cuestionario con envío cifrado y evaluaciones con envío cifrado al repo
-privado `inform`.
+19 actividades con capturas de Tinkercad y diagramas SVG, guía paso a paso
+para armar cada circuito, cuestionario con envío cifrado y evaluaciones con
+envío cifrado al repo privado `inform`.
 
 ## Estructura
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | Portada: 19 actividades con imagen de conexión, cuestionario y entrega. |
+| `index.html` | Portada: 19 actividades con esquema o captura de conexión, cuestionario y entrega. |
 | `guia/index.html` | Guía de Teoría por temas, con esquemas de conexión de cada componente. |
-| `tinkercad.html` | Ejercicios simulables en Tinkercad y alternativas para los que no. |
+| `tinkercad.html` | Guía paso a paso de las 19 actividades: materiales, conexión, sketch, resultado y errores comunes. |
 | `evaluacion.html` | Evaluación general y práctica, sin corrección visible. |
 | `estilos.css` | Estilos compartidos. |
 | `app.js` | Navegación activa. |
-| `imagenes/` | Capturas `tink-*.png` aportadas para 11 actividades y fotos `*.jpg` de Pexels para el resto. |
+| `imagenes/` | Capturas `tink-*.png` para 11 actividades. |
 | `diagramas/*.svg` | Esquemas vectoriales de conexión usados en la guía y en Tinkercad. |
 | `diagramas/generar.py` | Generador de los SVG; ejecutar con `python diagramas/generar.py`. |
 | `ejercicios.js` | Actividades, cuestionario y entrega; no contiene editor ni corrector de sketch. |
 | `scripts/evaluacion.js` | Correctores internos de las evaluaciones. |
 | `scripts/entrega.js` | Cifrado RSA-OAEP + AES-GCM y POST a `ntfy.sh`. |
 
-Las capturas `tink-*.png` de `imagenes/` fueron aportadas para las actividades
-1.1, 1.2, 1.3, 2.1, 3.1, 3.2, 3.3, 5.1, 5.3, 6.1 y 6.4. El resto usa fotos
-de Pexels bajo su licencia gratuita, que no exige atribución visible. Por eso
-el único crédito visible del sitio sigue siendo el pie:
+Las capturas `tink-*.png` de `imagenes/` corresponden a las actividades
+1.1, 1.2, 1.3, 2.1, 3.1, 3.2, 3.3, 5.1, 5.3, 6.1 y 6.4. El resto usa los
+esquemas vectoriales de `diagramas/` (`pwm.svg`, `umbral.svg`, `matriz.svg`,
+`dht.svg`, `motor.svg` y `robot.svg`), que muestran la conexión exacta y
+mantienen el mismo estilo visual. El crédito visible del sitio es el pie:
 `Diseñado por la profesora Alejandra Moreira`.
 
 ## Temario
@@ -39,14 +40,15 @@ el único crédito visible del sitio sigue siendo el pie:
 7. Robótica: servo, motor con driver, motor DC y máquina de estados.
 8. Componentes: teoría y conexión de Arduino Uno, LED, botón, potenciómetro, LDR, LCD, matriz MAX7219, DHT11, HC-SR04, servo y L293D.
 
-La página `tinkercad.html` marca qué actividades se pueden simular en Tinkercad Circuits y, para la matriz 8x8 y el DHT11, da la conexión y el programa para hardware real.
+La página `tinkercad.html` recorre las 19 actividades en orden. Cada una incluye materiales, conexión pin a pin, sketch completo, resultado esperado y fallas típicas. La matriz 8x8 y el DHT11 se explican con su conexión real y su alternativa en Tinkercad (74HC595 y TMP36).
 
 ## Simulación
 
 La simulación se hace en **Tinkercad Circuits** para las actividades
-compatibles. La matriz 8x8 con MAX7219 y el sensor DHT11 no están disponibles
-allí: esos ejercicios se resuelven con hardware real siguiendo el esquema y el
-programa que se muestran en `tinkercad.html`.
+compatibles. La matriz 8x8 con MAX7219 no está disponible: se trabaja con
+hardware real o con la alternativa de 8 LEDs y 74HC595. El DHT11 se reemplaza
+por un TMP36 en A2; el DHT11 real se usa en hardware. Los esquemas y los dos
+programas se muestran en `tinkercad.html`.
 
 ## IDs de envío
 

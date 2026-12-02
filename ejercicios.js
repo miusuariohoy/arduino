@@ -26,11 +26,11 @@
       consigna:'Inicializá el puerto serie con <code>Serial.begin(9600)</code>. En <code>loop()</code> leé el potenciómetro de <code>A0</code> con <code>analogRead(A0)</code> y enviá el valor al monitor con <code>Serial.println()</code>. Recordá que la lectura va de 0 a 1023.',
     },
     {
-      id:'ard-ana2', modulo:'analogico', titulo:'2.2 · PWM con map()', nivel:'Medio', imagen:'imagenes/pwm-led.jpg', alt:'Arduino conectado a un LED con brillo variable', electronica:'Wiper del potenciómetro en A0; LED con resistencia de 220 Ω en D9.', tink:true,
+      id:'ard-ana2', modulo:'analogico', titulo:'2.2 · PWM con map()', nivel:'Medio', imagen:'diagramas/pwm.svg', alt:'Esquema de conexión: potenciómetro en A0 y LED PWM en D9', electronica:'Wiper del potenciómetro en A0; LED con resistencia de 220 Ω en D9.', tink:true,
       consigna:'Leé <code>A0</code>, convertí el rango 0–1023 a 0–255 con <code>map()</code> y mandá el resultado al pin 9 con <code>analogWrite(9, brillo)</code>. Así el LED cambia de brillo en vez de solo encenderse o apagarse.',
     },
     {
-      id:'ard-ana3', modulo:'analogico', titulo:'2.3 · Umbral con if / else', nivel:'Medio', imagen:'imagenes/umbral-cableado.jpg', alt:'Circuitos con cables de colores en protoboard', electronica:'Wiper en A0; LED con resistencia de 220 Ω en D13.', tink:true,
+      id:'ard-ana3', modulo:'analogico', titulo:'2.3 · Umbral con if / else', nivel:'Medio', imagen:'diagramas/umbral.svg', alt:'Esquema de conexión: potenciómetro en A0 y LED de umbral en D13', electronica:'Wiper en A0; LED con resistencia de 220 Ω en D13.', tink:true,
       consigna:'Leé <code>A0</code>. Si el valor es mayor que 512, encendé el pin 13; si no, apagalo. Usá <code>if</code> y <code>else</code>, y enviá por serie el valor leído para poder comprobar el umbral.',
     },
 
@@ -50,15 +50,15 @@
 
     /* ---------------------- MATRIZ ---------------------- */
     {
-      id:'ard-mat1', modulo:'matriz', titulo:'4.1 · Un punto en la matriz', nivel:'Fácil', imagen:'imagenes/matriz-leds.jpg', alt:'Conjunto de LEDs y cables en un circuito', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
-      consigna:'Incluí <code>LedControl.h</code> y declará <code>LedControl matriz = LedControl(11, 13, 10, 1);</code>. En <code>setup()</code> despertá el módulo con <code>matriz.shutdown(0, false)</code>, ajustá el brillo y limpiá con <code>matriz.clearDisplay(0)</code>. En <code>loop()</code> encendé la fila 4, columna 3 con <code>matriz.setLed(0, 4, 3, true)</code> y esperá <code>delay(500)</code>.',
+      id:'ard-mat1', modulo:'matriz', titulo:'4.1 · Un punto en la matriz', nivel:'Fácil', imagen:'diagramas/matriz.svg', alt:'Esquema de conexión de la matriz 8x8 con MAX7219', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
+      consigna:'Incluí <code>LedControl.h</code> y declará <code>LedControl matriz = LedControl(11, 13, 10, 1);</code>. En <code>setup()</code> despertá el módulo con <code>matriz.shutdown(0, false)</code>, ajustá el brillo y limpiá con <code>matriz.clearDisplay(0)</code>. Encendé la fila 3, columna 3 con <code>matriz.setLed(0, 3, 3, true)</code> y dejala encendida.',
     },
     {
-      id:'ard-mat2', modulo:'matriz', titulo:'4.2 · Dibujar una figura', nivel:'Medio', imagen:'imagenes/matriz-cables.jpg', alt:'Cables de colores y LEDs en una placa de pruebas', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
-      consigna:'Usando <code>LedControl</code>, limpiá la matriz y dibujá una cruz: encendé las posiciones <code>(fila 1, columna 3)</code>, <code>(1, 4)</code>, <code>(2, 3)</code>, <code>(2, 4)</code>, <code>(3, 3)</code> y <code>(3, 4)</code> con <code>matriz.setLed(0, fila, columna, true)</code>. Usá al menos seis llamadas a <code>setLed</code>.',
+      id:'ard-mat2', modulo:'matriz', titulo:'4.2 · Dibujar una figura', nivel:'Medio', imagen:'diagramas/matriz.svg', alt:'Esquema de conexión de la matriz 8x8 con MAX7219', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
+      consigna:'Usando <code>LedControl</code>, limpiá la matriz y dibujá un bloque de 3 filas por 2 columnas: encendé las posiciones <code>(fila 1, columna 3)</code>, <code>(1, 4)</code>, <code>(2, 3)</code>, <code>(2, 4)</code>, <code>(3, 3)</code> y <code>(3, 4)</code> con <code>matriz.setLed(0, fila, columna, true)</code>. Usá seis llamadas a <code>setLed</code>.',
     },
     {
-      id:'ard-mat3', modulo:'matriz', titulo:'4.3 · Animación con for', nivel:'Difícil', imagen:'imagenes/matriz-armado.jpg', alt:'Armado de un circuito con LEDs en protoboard', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
+      id:'ard-mat3', modulo:'matriz', titulo:'4.3 · Animación con for', nivel:'Difícil', imagen:'diagramas/matriz.svg', alt:'Esquema de conexión de la matriz 8x8 con MAX7219', electronica:'DIN en D11, CS en D10, CLK en D13, más 5 V y GND.', tink:false, alternativa:'En Tinkercad podés reemplazarla por 8 LEDs con un 74HC595.',
       consigna:'Con <code>LedControl</code>, hacé recorrer un punto de izquierda a derecha. Usá un <code>for</code> con <code>int x = 0; x &lt; 8; x = x + 1</code>. Dentro, limpiá la matriz, encendé <code>matriz.setLed(0, 3, x, true)</code>, esperá 100 ms y apagalo con <code>false</code>. Al terminar, limpiá otra vez.',
     },
 
@@ -68,7 +68,7 @@
       consigna:'Leé el sensor de luz de <code>A1</code> con <code>analogRead(A1)</code>. Si la lectura es menor que 300, encendé el pin 13; si no, apagalo. Enviá el valor por serie con <code>Serial.println()</code>.',
     },
     {
-      id:'ard-sen2', modulo:'sensores', titulo:'5.2 · Temperatura con float', nivel:'Medio', imagen:'imagenes/dht-sensor.jpg', alt:'Módulo sensor de temperatura y humedad', electronica:'VCC a 5 V, GND y DATA en D2 con resistencia pull-up de 4,7 kΩ.', tink:false, alternativa:'En Tinkercad usá un TMP36 en A2 y la fórmula (lectura * 5.0 / 1023 - 0.5) * 100.',
+      id:'ard-sen2', modulo:'sensores', titulo:'5.2 · Temperatura con float', nivel:'Medio', imagen:'diagramas/dht.svg', alt:'Esquema del DHT11 real; en Tinkercad se usa un TMP36 en A2', electronica:'DHT11 real: VCC 5 V, GND y DATA en D2 con pull-up de 4,7 kΩ. En Tinkercad: TMP36 en A2.', tink:false, alternativa:'En Tinkercad usá un TMP36 en A2 y la fórmula (lectura * 5.0 / 1023 - 0.5) * 100.',
       consigna:'Incluí <code>DHT.h</code> y declará <code>DHT dht(2, DHT11);</code>. En <code>setup()</code> iniciá el puerto serie y llamá a <code>dht.begin()</code>. En <code>loop()</code> guardá <code>float temperatura = dht.readTemperature()</code>, mostrala por serie con <code>Serial.print()</code> y, si supera 25 grados, encendé el pin 13. Usá <code>delay(1000)</code> entre lecturas. En Tinkercad reemplazá el DHT11 por un TMP36 en A2 y aplicá la fórmula de la nota.',
     },
     {
@@ -82,16 +82,16 @@
       consigna:'En <code>setup()</code> conectá el servo con <code>servo.attach(9)</code>. En <code>loop()</code> movelo a 0 grados, esperá 500 ms, movelo a 180 grados y esperá otros 500 ms.',
     },
     {
-      id:'ard-rob2', modulo:'robotica', titulo:'6.2 · Motor con driver', nivel:'Medio', imagen:'imagenes/motor-driver.jpg', alt:'Arduino con placa de control y herramientas', electronica:'IN1 en D7, IN2 en D8, ENABLE en D9 con PWM; motor alimentado por fuente externa y GND común.', tink:true,
-      consigna:'Con el driver L293D configurá D7 y D8 como salidas de dirección y D9 como salida PWM. En <code>loop()</code> poné IN1 en <code>HIGH</code> e IN2 en <code>LOW</code>, aplicá <code>analogWrite(9, 200)</code> durante 2 segundos, después apagá el PWM con <code>analogWrite(9, 0)</code> y esperá 1 segundo.',
+      id:'ard-rob2', modulo:'robotica', titulo:'6.2 · Motor en un sentido y freno', nivel:'Medio', imagen:'diagramas/motor.svg', alt:'Esquema de conexión del driver L293D con motor DC', electronica:'IN1 en D7, IN2 en D8, ENABLE en D9 con PWM; motor alimentado por fuente externa y GND común.', tink:true,
+      consigna:'Con el driver L293D configurá D7 y D8 como salidas de dirección y D9 como salida PWM. En <code>loop()</code> poné IN1 en <code>HIGH</code> e IN2 en <code>LOW</code>, aplicá <code>analogWrite(9, 200)</code> durante 2 segundos, después poné <code>analogWrite(9, 0)</code> para detener el motor y esperá 1 segundo. Este es el primer paso antes de invertir el giro.',
     },
     {
-      id:'ard-rob3', modulo:'robotica', titulo:'6.3 · Robot con dos estados', nivel:'Difícil', imagen:'imagenes/robot-sensores.jpg', alt:'Robot con sensores y cableado', electronica:'Botón entre D2 y GND con INPUT_PULLUP; servo con señal en D9, 5 V y GND común.', tink:true,
-      consigna:'Usá una variable <code>int estado = 0</code>. En <code>loop()</code> leyé el botón de <code>D2</code> con <code>INPUT_PULLUP</code>. Si está presionado (0) pasá al estado 1; si no, volvé al estado 0. Con <code>if (estado == 1)</code> mové el servo a 135 grados y con <code>else</code> a 45 grados.',
+      id:'ard-rob3', modulo:'robotica', titulo:'6.3 · Robot con dos estados', nivel:'Difícil', imagen:'diagramas/robot.svg', alt:'Esquema de conexión del botón y el servo para el robot de dos estados', electronica:'Botón entre D2 y GND con INPUT_PULLUP; servo con señal en D9, 5 V y GND común.', tink:true,
+      consigna:'Usá una variable <code>int estado = 0</code> y guardá la lectura anterior en <code>botonAnterior</code>. En <code>loop()</code> leyé el botón de <code>D2</code> con <code>INPUT_PULLUP</code>. Cuando pase de suelto (<code>HIGH</code>) a presionado (<code>LOW</code>), cambiá el estado con <code>estado = 1 - estado</code> y esperá 40 ms para evitar rebotes. Con <code>if (estado == 1)</code> mové el servo a 135 grados y con <code>else</code> a 45 grados.',
     },
     {
-      id:'ard-rob4', modulo:'robotica', titulo:'6.4 · Motor DC con driver L293D', nivel:'Medio', imagen:'imagenes/tink-6.4-dc-motor.png', alt:'Captura de Tinkercad: motor DC con Arduino', electronica:'IN1 en D7, IN2 en D8, ENABLE en D9 con PWM; fuente externa para el motor y GND común con Arduino.', tink:true,
-      consigna:'Configurá D7 y D8 como salidas de dirección y D9 como salida PWM. En <code>loop()</code> poné IN1 en <code>HIGH</code> e IN2 en <code>LOW</code>, aplicá <code>analogWrite(9, 180)</code> durante 2 segundos y frená con <code>analogWrite(9, 0)</code> 1 segundo. Después invertí IN1 e IN2 y repetí otros 2 segundos para que gire al revés. Probá con <code>analogWrite(9, 100)</code> para comparar velocidades.',
+      id:'ard-rob4', modulo:'robotica', titulo:'6.4 · Invertir giro y comparar velocidades', nivel:'Medio', imagen:'imagenes/tink-6.4-dc-motor.png', alt:'Captura de Tinkercad: motor DC con Arduino', electronica:'IN1 en D7, IN2 en D8, ENABLE en D9 con PWM; fuente externa para el motor y GND común con Arduino.', tink:true,
+      consigna:'Configurá D7 y D8 como salidas de dirección y D9 como salida PWM. En <code>loop()</code> poné IN1 en <code>HIGH</code> e IN2 en <code>LOW</code>, aplicá <code>analogWrite(9, 180)</code> durante 2 segundos y frená con <code>analogWrite(9, 0)</code> 1 segundo. Después invertí IN1 e IN2 y repetí otros 2 segundos para que gire al revés. Terminá con <code>analogWrite(9, 100)</code> para comparar la velocidad baja con la alta.',
     }
   ];
 
@@ -123,6 +123,7 @@
       if (!destino) return;
       const articulo = document.createElement('article');
       articulo.className = 'ejercicio';
+      articulo.id = e.id;
       articulo.dataset.id = e.id;
       const figura = e.imagen
         ? '<figure class="figura-circuito">' +
@@ -133,9 +134,9 @@
       const enlaceTink = '<a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Abrir Tinkercad ↗</a>';
       const notaTink = e.tink
         ? '<p class="nota"><strong>Tinkercad:</strong> armá el circuito y escribí el sketch allí. ' +
-          enlaceTink + ' · <a href="tinkercad.html#si">Ver componentes y conexión ↗</a></p>'
+          enlaceTink + ' · <a href="tinkercad.html#' + e.id + '">Ver guía paso a paso ↗</a></p>'
         : '<p class="nota"><strong>Tinkercad:</strong> este componente no está disponible allí. ' +
-          '<a href="tinkercad.html#no">Ver conexión real y consignas de programa ↗</a>' +
+          '<a href="tinkercad.html#' + e.id + '">Ver conexión real, alternativa y código ↗</a>' +
           (e.alternativa ? ' ' + e.alternativa : '') + ' ' + enlaceTink + '</p>';
       articulo.innerHTML =
         '<h3>' + e.titulo + ' <span class="nivel">' + e.nivel + '</span></h3>' +

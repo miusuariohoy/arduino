@@ -244,6 +244,16 @@ figure.figura-circuito figcaption{
 .eval-card h3{color:var(--arduino-dark);font-size:1rem}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem}
 footer p{margin:.2rem 0}
+/* ---------- Guía paso a paso de Tinkercad ---------- */
+h4{margin:.95rem 0 .35rem;font-size:.98rem;color:var(--arduino-dark)}
+.badge{
+  display:inline-block;margin-left:.35rem;padding:.12rem .55rem;border-radius:999px;
+  font-size:.72rem;font-weight:700;vertical-align:middle;
+}
+.badge-tink{background:#dcfce7;color:#166534}
+.badge-hard{background:#fef3c7;color:#92400e}
+.badge-alt{background:#dbeafe;color:#1d4ed8}
+article[id],section[id]{scroll-margin-top:1rem}
 @media(max-width:600px){
   header.hero h1{font-size:1.35rem}
   .paneles{grid-template-columns:1fr}

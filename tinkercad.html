@@ -3,74 +3,484 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ejercicios de Arduino que se pueden simular en Tinkercad y alternativas con conexión y programa para los que no.">
-<title>Arduino en Tinkercad · Ejercicios y conexiones</title>
-<link rel="stylesheet" href="estilos.css">
+<meta name="description" content="Guía paso a paso de las 19 actividades de Arduino en Tinkercad: materiales, conexiones, sketch completo, resultado esperado y solución de problemas.">
+<title>Arduino en Tinkercad · 19 actividades paso a paso</title>
+<link rel="stylesheet" href="estilos.css?v4">
 </head>
 <body>
 <header class="hero">
   <h1>Arduino en Tinkercad</h1>
-  <p>Tinkercad Circuits permite armar y simular muchos de los ejercicios de este curso sin hardware. Acá tenés cuáles se pueden hacer allí y, para los que no, la conexión y el programa para realizarlos con componentes reales.</p>
-  <p class="volver"><a href="index.html">← Ejercitación</a> · <a href="guia/index.html">Guía de Teoría</a></p>
+  <p>Guía completa de las <strong>19 actividades</strong> del curso: qué armar, cómo conectarlo, qué sketch copiar y qué tiene que pasar en la simulación. Las actividades de matriz 8x8 y el DHT11 real se explican en su lugar, con la alternativa que sí se puede practicar en Tinkercad.</p>
+  <p class="volver"><a href="index.html">← Ejercitación</a> · <a href="guia/index.html">Guía de Teoría</a> · <a href="evaluacion.html">Evaluaciones</a></p>
 </header>
+
 <nav class="sumario" aria-label="Secciones">
-  <a href="#si">Se pueden hacer</a>
-  <a href="#no">Los que no</a>
+  <a href="#mapa">Mapa de actividades</a>
+  <a href="#digital">Digital</a>
+  <a href="#analogico">Analógico</a>
+  <a href="#lcd">LCD</a>
+  <a href="#matriz">Matriz</a>
+  <a href="#sensores">Sensores</a>
+  <a href="#robotica">Robótica</a>
+  <a href="#limites">Límites</a>
   <a href="#pasos">Cómo trabajar</a>
 </nav>
+
 <main>
-  <section id="si">
-    <h2 class="seccion">Ejercicios que se pueden hacer en Tinkercad</h2>
-    <div class="card">
-      <p class="consigna">Ingresá a Tinkercad Circuits, creá un circuito nuevo y armá el componente indicado. Después copiá el sketch desde la ejercitación de este sitio y presioná <em>Start Simulation</em>. Los IDs coinciden con los de la portada.</p>
-      <a class="enlace-tink" href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Abrir Tinkercad Circuits ↗</a>
-      <a class="enlace-tink" href="https://www.tinkercad.com/embed/2PqAoRDfYFM" target="_blank" rel="noopener">Ejemplo público: LCD 16x2 ↗</a>
-      <a class="enlace-tink" href="https://www.tinkercad.com/things/2gjoS9MzGnf-arduino-lcd-16x2" target="_blank" rel="noopener">Ejemplo público: LCD en galería ↗</a>
-      <div class="nota">Los circuitos públicos son ejemplos de referencia. Si no cargan o piden inicio de sesión, armá el circuito desde cero siguiendo la columna «Conexión».</div>
-      <div class="tabla"><table>
-        <thead><tr><th>ID</th><th>Actividad</th><th>Componentes en Tinkercad</th><th>Conexión principal</th></tr></thead>
-        <tbody>
-          <tr><td><code class="inline">ard-dig1</code></td><td>LED intermitente</td><td>Arduino Uno, LED, resistencia 220 Ω</td><td>D13 → 220 Ω → ánodo del LED; cátodo → GND.</td></tr>
-          <tr><td><code class="inline">ard-dig2</code></td><td>Botón con INPUT_PULLUP</td><td>Arduino Uno, pushbutton, LED + 220 Ω</td><td>D2 → botón → GND; LED en D13.</td></tr>
-          <tr><td><code class="inline">ard-dig3</code></td><td>Semáforo</td><td>3 LEDs (rojo, amarillo, verde), 3 resistencias 220 Ω</td><td>D8, D9 y D10, cada uno con su resistencia y GND.</td></tr>
-          <tr><td><code class="inline">ard-ana1</code></td><td>Leer potenciómetro</td><td>Potentiometer</td><td>Extremos a 5 V y GND; wiper a A0.</td></tr>
-          <tr><td><code class="inline">ard-ana2</code></td><td>PWM con map()</td><td>Potenciómetro + LED + 220 Ω</td><td>Wiper a A0; LED con resistencia en D9.</td></tr>
-          <tr><td><code class="inline">ard-ana3</code></td><td>Umbral con if/else</td><td>Potenciómetro + LED + 220 Ω</td><td>Wiper a A0; LED con resistencia en D13.</td></tr>
-          <tr><td><code class="inline">ard-lcd1</code></td><td>Primer mensaje LCD</td><td>LCD 16x2 + potenciómetro 10 kΩ</td><td>RS 12, E 11, D4–D7 en 5, 4, 3, 2; VO al wiper.</td></tr>
-          <tr><td><code class="inline">ard-lcd2</code></td><td>Cursor y limpieza</td><td>LCD 16x2 + potenciómetro 10 kΩ</td><td>Misma conexión; RW a GND y backlight con 220 Ω.</td></tr>
-          <tr><td><code class="inline">ard-lcd3</code></td><td>Mostrar una lectura</td><td>LCD 16x2 + potenciómetro 10 kΩ</td><td>LCD como arriba; segundo potenciómetro en A0.</td></tr>
-          <tr><td><code class="inline">ard-sen1</code></td><td>Sensor de luz LDR</td><td>Photoresistor + resistencia 10 kΩ + LED</td><td>5 V → LDR → A1 → 10 kΩ → GND; LED en D13.</td></tr>
-          <tr><td><code class="inline">ard-sen2</code></td><td>Temperatura</td><td><strong>TMP36</strong> en vez de DHT11</td><td>VCC 5 V, GND, OUT a A2. Usar la fórmula del TMP36.</td></tr>
-          <tr><td><code class="inline">ard-sen3</code></td><td>Ultrasónido y promedio</td><td>Ultrasonic Sensor de 4 pines</td><td>VCC 5 V, GND, TRIG D9, ECHO D10.</td></tr>
-          <tr><td><code class="inline">ard-rob1</code></td><td>Mover un servo</td><td>Micro Servo</td><td>Señal D9, VCC 5 V, GND común.</td></tr>
-          <tr><td><code class="inline">ard-rob2</code></td><td>Motor con driver</td><td>DC Motor + <strong>L293D</strong></td><td>IN1 D7, IN2 D8, ENABLE D9; VCC2 a fuente externa.</td></tr>
-          <tr><td><code class="inline">ard-rob3</code></td><td>Robot con dos estados</td><td>Pushbutton + Micro Servo</td><td>Botón D2 con INPUT_PULLUP; servo en D9.</td></tr>
-          <tr><td><code class="inline">ard-rob4</code></td><td>Motor DC con driver</td><td>DC Motor + <strong>L293D</strong></td><td>IN1 D7, IN2 D8, ENABLE D9; fuente externa y GND común.</td></tr>
-        </tbody>
-      </table></div>
-      <div class="concept"><strong>TMP36 para la actividad 5.2:</strong> en Tinkercad no cargues la librería <code class="inline">DHT.h</code>. Usá el TMP36 en A2, leé con <code class="inline">analogRead(A2)</code> y convertí con <code class="inline">(lectura * 5.0 / 1023 - 0.5) * 100</code> para obtener grados Celsius.</div>
+
+<section id="mapa">
+  <h2 class="seccion">Mapa de las 19 actividades</h2>
+  <div class="card">
+    <p class="consigna">Seguí el orden. Cada actividad suma una herramienta nueva y reutiliza lo anterior. Antes de pasar a la siguiente, verificá que la simulación haga exactamente lo que pide el <strong>resultado esperado</strong>.</p>
+    <div class="concept">
+      <strong>Cómo leer las insignias:</strong>
+      <span class="badge badge-tink">✅ Tinkercad</span> se arma y simula completo en Circuits.
+      <span class="badge badge-hard">⚠️ Hardware real</span> necesita componentes que Tinkercad no tiene.
+      <span class="badge badge-alt">🔁 Alternativa</span> se puede practicar con otros componentes.
     </div>
-  </section>
 
-  <section id="no">
-    <h2 class="seccion">Los que no se pueden hacer en Tinkercad</h2>
-    <p class="consigna">Tinkercad no incluye el módulo de matriz 8x8 con MAX7219 ni el sensor DHT11. Para estos casos tenés el esquema de conexión y el programa para llevarlos a hardware real; las actividades también muestran la imagen del circuito.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>N.º</th><th>Actividad</th><th>En Tinkercad</th><th>Objetivo principal</th></tr></thead>
+      <tbody>
+        <tr><td>1.1</td><td><a href="#ard-dig1">LED intermitente</a></td><td><span class="badge badge-tink">✅</span></td><td>Salida digital, <code class="inline">pinMode</code> y <code class="inline">delay</code>.</td></tr>
+        <tr><td>1.2</td><td><a href="#ard-dig2">Botón con INPUT_PULLUP</a></td><td><span class="badge badge-tink">✅</span></td><td>Entrada digital y lógica invertida del pulsador.</td></tr>
+        <tr><td>1.3</td><td><a href="#ard-dig3">Semáforo con tres LEDs</a></td><td><span class="badge badge-tink">✅</span></td><td>Secuencias y salidas múltiples.</td></tr>
+        <tr><td>2.1</td><td><a href="#ard-ana1">Leer un potenciómetro</a></td><td><span class="badge badge-tink">✅</span></td><td>Entrada analógica y Monitor Serie.</td></tr>
+        <tr><td>2.2</td><td><a href="#ard-ana2">PWM con map()</a></td><td><span class="badge badge-tink">✅</span></td><td>Convertir 0–1023 a 0–255 y variar brillo.</td></tr>
+        <tr><td>2.3</td><td><a href="#ard-ana3">Umbral con if/else</a></td><td><span class="badge badge-tink">✅</span></td><td>Tomar decisiones con un valor analógico.</td></tr>
+        <tr><td>3.1</td><td><a href="#ard-lcd1">Primer mensaje en el LCD</a></td><td><span class="badge badge-tink">✅</span></td><td>Montaje paralelo de 4 bits y <code class="inline">lcd.print</code>.</td></tr>
+        <tr><td>3.2</td><td><a href="#ard-lcd2">Cursor y limpieza</a></td><td><span class="badge badge-tink">✅</span></td><td>Coordenadas del LCD y <code class="inline">lcd.clear</code>.</td></tr>
+        <tr><td>3.3</td><td><a href="#ard-lcd3">Mostrar una lectura</a></td><td><span class="badge badge-tink">✅</span></td><td>Combinar una entrada analógica con el LCD.</td></tr>
+        <tr><td>4.1</td><td><a href="#ard-mat1">Un punto en la matriz</a></td><td><span class="badge badge-alt">🔁</span></td><td>Coordenadas fila/columna y <code class="inline">setLed</code>.</td></tr>
+        <tr><td>4.2</td><td><a href="#ard-mat2">Dibujar una figura</a></td><td><span class="badge badge-alt">🔁</span></td><td>Encender varias coordenadas a la vez.</td></tr>
+        <tr><td>4.3</td><td><a href="#ard-mat3">Animación con for</a></td><td><span class="badge badge-alt">🔁</span></td><td>Recorrer columnas con un bucle.</td></tr>
+        <tr><td>5.1</td><td><a href="#ard-sen1">Sensor de luz LDR</a></td><td><span class="badge badge-tink">✅</span></td><td>Divisor de tensión y umbral de luz.</td></tr>
+        <tr><td>5.2</td><td><a href="#ard-sen2">Temperatura</a></td><td><span class="badge badge-tink">✅ TMP36</span></td><td>Convertir una lectura analógica a grados Celsius.</td></tr>
+        <tr><td>5.3</td><td><a href="#ard-sen3">Ultrasónido y promedio</a></td><td><span class="badge badge-tink">✅</span></td><td>Medir distancia, promediar y validar ecos.</td></tr>
+        <tr><td>6.1</td><td><a href="#ard-rob1">Mover un servo</a></td><td><span class="badge badge-tink">✅</span></td><td>Control de posición con <code class="inline">Servo.h</code>.</td></tr>
+        <tr><td>6.2</td><td><a href="#ard-rob2">Motor en un sentido y freno</a></td><td><span class="badge badge-tink">✅</span></td><td>Dirección y velocidad con el L293D.</td></tr>
+        <tr><td>6.3</td><td><a href="#ard-rob3">Robot con dos estados</a></td><td><span class="badge badge-tink">✅</span></td><td>Máquina de estados con botón y servo.</td></tr>
+        <tr><td>6.4</td><td><a href="#ard-rob4">Invertir giro y comparar velocidades</a></td><td><span class="badge badge-tink">✅</span></td><td>Inversión de motor y PWM variable.</td></tr>
+      </tbody>
+    </table></div>
 
-    <div class="card">
-      <h3>Matriz 8x8 · actividades <code class="inline">ard-mat1</code>, <code class="inline">ard-mat2</code> y <code class="inline">ard-mat3</code></h3>
-      <p>El módulo MAX7219 usa comunicación SPI con la librería <code class="inline">LedControl</code>, que no está disponible en Tinkercad. En hardware real el código de las actividades 4.1 a 4.3 es:</p>
-      <figure class="figura-circuito"><img src="diagramas/matriz.svg" alt="Conexión de la matriz 8x8 con MAX7219 a Arduino Uno"><figcaption>DIN en D11, CS en D10, CLK en D13, más 5 V y GND.</figcaption></figure>
-      <div class="tabla"><table>
-        <thead><tr><th>Pin módulo</th><th>Conexión Arduino</th></tr></thead>
-        <tbody>
-          <tr><td>VCC</td><td>5 V</td></tr>
-          <tr><td>GND</td><td>GND</td></tr>
-          <tr><td>DIN</td><td>D11</td></tr>
-          <tr><td>CS / LOAD</td><td>D10</td></tr>
-          <tr><td>CLK</td><td>D13</td></tr>
-        </tbody>
-      </table></div>
-      <pre class="codigo">#include &lt;LedControl.h&gt;
+    <div class="nota"><strong>Antes de empezar:</strong> en Tinkercad Circuits usá siempre un Arduino Uno, revisá que la alimentación sea de 5 V y que todos los módulos compartan GND. Si un LED no enciende, primero revisá la polaridad y la resistencia; si un motor no gira, revisá la fuente externa y la masa común.</div>
+  </div>
+</section>
+
+<section id="digital">
+  <h2 class="seccion">1. Digital · LED, botón y semáforo</h2>
+
+  <article class="card" id="ard-dig1">
+    <h3>1.1 · LED intermitente <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> comprender que un pin digital solo puede estar en <code class="inline">HIGH</code> (5 V) o <code class="inline">LOW</code> (0 V), y usar <code class="inline">delay()</code> para temporizar.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, LED rojo, resistencia de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li><code class="inline">D13</code> → resistencia de 220 Ω → ánodo del LED (pata larga).</li>
+      <li>Cátodo del LED (pata corta) → <code class="inline">GND</code>.</li>
+      <li>El LED integrado de la placa también está en D13; el externo es opcional, pero sirve para ver la conexión.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-1.1-led.png" alt="Captura de Tinkercad: LED conectado a D13 con resistencia"><figcaption>D13 → 220 Ω → ánodo; cátodo → GND.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int LED = 13;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);
+  delay(500);
+  digitalWrite(LED, LOW);
+  delay(500);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el LED se enciende y se apaga una vez por segundo (500 ms encendido + 500 ms apagado).</div>
+    <div class="nota"><strong>Si no funciona:</strong> revisá que el LED esté al revés (ánodo a la resistencia), que la resistencia sea de 220 Ω y que el pin 13 esté configurado como <code class="inline">OUTPUT</code>.</div>
+    <p><a href="index.html#ard-dig1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-dig2">
+    <h3>1.2 · Botón con INPUT_PULLUP <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> leer un pulsador sin resistencia externa usando la resistencia interna de pull-up y entender que la lógica se invierte: presionado = <code class="inline">LOW</code>.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, pulsador de 4 patas, LED, resistencia de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Un terminal del pulsador → <code class="inline">D2</code>; el terminal opuesto → <code class="inline">GND</code>.</li>
+      <li><code class="inline">D13</code> → resistencia de 220 Ω → ánodo del LED; cátodo → <code class="inline">GND</code>.</li>
+      <li>No hace falta resistencia externa para el botón: <code class="inline">INPUT_PULLUP</code> activa la interna.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-1.2-boton.png" alt="Captura de Tinkercad: botón conectado a D2 y LED en D13"><figcaption>Botón entre D2 y GND; LED en D13 con 220 Ω.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int BOTON = 2;
+const int LED = 13;
+
+void setup() {
+  pinMode(BOTON, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int lectura = digitalRead(BOTON);
+
+  if (lectura == LOW) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el LED se enciende mientras mantenés presionado el botón y se apaga al soltarlo.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el LED hace lo contrario, el botón está conectado entre D2 y 5 V en vez de GND, o estás usando <code class="inline">INPUT</code> sin resistencia externa. En hardware real agregá un antirrebote de 20–50 ms.</div>
+    <p><a href="index.html#ard-dig2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-dig3">
+    <h3>1.3 · Semáforo con tres LEDs <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> controlar varias salidas en secuencia y asegurarte de que nunca queden dos luces contradictorias encendidas al mismo tiempo.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, 3 LEDs (rojo, amarillo, verde), 3 resistencias de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li><code class="inline">D8</code> → 220 Ω → ánodo del LED rojo; cátodo → <code class="inline">GND</code>.</li>
+      <li><code class="inline">D9</code> → 220 Ω → ánodo del LED amarillo; cátodo → <code class="inline">GND</code>.</li>
+      <li><code class="inline">D10</code> → 220 Ω → ánodo del LED verde; cátodo → <code class="inline">GND</code>.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-1.3-semaforo.png" alt="Captura de Tinkercad: semáforo con tres LEDs"><figcaption>Cada LED con su resistencia en D8, D9 y D10; cátodos a GND.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int ROJO = 8;
+const int AMARILLO = 9;
+const int VERDE = 10;
+
+void setup() {
+  pinMode(ROJO, OUTPUT);
+  pinMode(AMARILLO, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ROJO, HIGH);
+  digitalWrite(AMARILLO, LOW);
+  digitalWrite(VERDE, LOW);
+  delay(1500);
+
+  digitalWrite(ROJO, LOW);
+  digitalWrite(AMARILLO, HIGH);
+  digitalWrite(VERDE, LOW);
+  delay(700);
+
+  digitalWrite(ROJO, LOW);
+  digitalWrite(AMARILLO, LOW);
+  digitalWrite(VERDE, HIGH);
+  delay(1500);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> rojo 1,5 s → amarillo 0,7 s → verde 1,5 s → vuelve a empezar. Siempre hay un solo LED encendido.</div>
+    <div class="nota"><strong>Si no funciona:</strong> revisá que cada LED tenga su propia resistencia. Si dos se encienden juntos, olvidaste apagar los otros pines antes de encender el siguiente.</div>
+    <p><a href="index.html#ard-dig3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+</section>
+
+<section id="analogico">
+  <h2 class="seccion">2. Analógico · lectura, map() y PWM</h2>
+
+  <article class="card" id="ard-ana1">
+    <h3>2.1 · Leer un potenciómetro <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> leer una entrada analógica de 10 bits y ver en el Monitor Serie cómo cambia el valor entre 0 y 1023.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, potenciómetro de 10 kΩ.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Extremo izquierdo del potenciómetro → <code class="inline">5V</code>.</li>
+      <li>Extremo derecho → <code class="inline">GND</code>.</li>
+      <li>Terminal central (wiper) → <code class="inline">A0</code>.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-2.1-potenciometro.png" alt="Captura de Tinkercad: potenciómetro conectado a A0"><figcaption>Extremos a 5 V y GND; wiper a A0.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int POT = A0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int valor = analogRead(POT);
+
+  Serial.print("Valor: ");
+  Serial.println(valor);
+
+  delay(200);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> al girar el potenciómetro, el Monitor Serie muestra valores que suben y bajan entre 0 y 1023.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el valor queda fijo en 0 o 1023, revisá que el wiper esté en A0 y que los extremos no estén invertidos. Si el Monitor Serie no muestra nada, verificá que esté a 9600 baudios.</div>
+    <p><a href="index.html#ard-ana1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-ana2">
+    <h3>2.2 · PWM con map() <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> convertir una lectura de 0–1023 al rango PWM de 0–255 y controlar el brillo de un LED con <code class="inline">analogWrite()</code>.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, potenciómetro de 10 kΩ, LED, resistencia de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Potenciómetro: extremos a <code class="inline">5V</code> y <code class="inline">GND</code>; wiper a <code class="inline">A0</code>.</li>
+      <li><code class="inline">D9</code> → 220 Ω → ánodo del LED; cátodo → <code class="inline">GND</code>.</li>
+      <li>D9 es un pin PWM (marcado con <code class="inline">~</code> en la placa). No uses D7 ni D8 para el brillo.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="diagramas/pwm.svg" alt="Esquema de conexión: potenciómetro en A0 y LED PWM en D9"><figcaption>Wiper a A0; LED con resistencia en D9. <code class="inline">analogWrite(9, brillo)</code>.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int POT = A0;
+const int LED = 9;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lectura = analogRead(POT);
+  int brillo = map(lectura, 0, 1023, 0, 255);
+
+  analogWrite(LED, brillo);
+
+  Serial.print(lectura);
+  Serial.print(" -> ");
+  Serial.println(brillo);
+  delay(50);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> al girar el potenciómetro, el LED cambia de apagado a brillo máximo de forma gradual. En el Monitor Serie se ve, por ejemplo, <code class="inline">512 -&gt; 127</code>.</div>
+    <div class="nota"><strong>Si no funciona:</strong> el LED solo se prende y se apaga si usaste un pin sin PWM. Revisá que D9 tenga la <code class="inline">~</code>. Si el brillo no cambia, verificá que <code class="inline">map()</code> esté dentro del <code class="inline">loop()</code>.</div>
+    <p><a href="index.html#ard-ana2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-ana3">
+    <h3>2.3 · Umbral con if/else <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> usar una decisión <code class="inline">if/else</code> para encender un LED cuando la lectura analógica supera un valor límite.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, potenciómetro de 10 kΩ, LED, resistencia de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Potenciómetro: extremos a <code class="inline">5V</code> y <code class="inline">GND</code>; wiper a <code class="inline">A0</code>.</li>
+      <li><code class="inline">D13</code> → 220 Ω → ánodo del LED; cátodo → <code class="inline">GND</code>.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="diagramas/umbral.svg" alt="Esquema de conexión: potenciómetro en A0 y LED de umbral en D13"><figcaption>Wiper a A0; LED en D13. Si <code class="inline">valor &gt; 512</code>, se enciende.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int POT = A0;
+const int LED = 13;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int valor = analogRead(POT);
+  Serial.println(valor);
+
+  if (valor &gt; 512) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(100);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> con el potenciómetro en la mitad inferior el LED queda apagado; al pasar el umbral de 512 se enciende. El Monitor Serie muestra el valor exacto.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el LED nunca cambia, probá bajando el umbral a 300 y mirá el Monitor Serie. El valor 512 es la mitad de 1023, pero puede ajustarse según el sensor.</div>
+    <p><a href="index.html#ard-ana3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+</section>
+
+<section id="lcd">
+  <h2 class="seccion">3. LCD 16x2 · mensajes, cursor y lecturas</h2>
+
+  <article class="card" id="ard-lcd1">
+    <h3>3.1 · Primer mensaje en el LCD <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> conectar un LCD 16x2 en modo paralelo de 4 bits y mostrar un texto fijo.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, LCD 16x2, potenciómetro de 10 kΩ para contraste, resistencia de 220 Ω para el backlight.</p>
+    <h4>Conexión</h4>
+    <div class="tabla"><table>
+      <thead><tr><th>Pin del LCD</th><th>Conexión</th></tr></thead>
+      <tbody>
+        <tr><td>1 · VSS</td><td>GND</td></tr>
+        <tr><td>2 · VDD</td><td>5 V</td></tr>
+        <tr><td>3 · VO</td><td>Wiper del potenciómetro de contraste</td></tr>
+        <tr><td>4 · RS</td><td>D12</td></tr>
+        <tr><td>5 · RW</td><td>GND</td></tr>
+        <tr><td>6 · E</td><td>D11</td></tr>
+        <tr><td>11–14 · D4–D7</td><td>D5, D4, D3, D2</td></tr>
+        <tr><td>15 · A (backlight)</td><td>5 V con resistencia de 220 Ω</td></tr>
+        <tr><td>16 · K</td><td>GND</td></tr>
+      </tbody>
+    </table></div>
+    <p>El potenciómetro de contraste va entre <code class="inline">5V</code> y <code class="inline">GND</code>; el wiper al pin 3 (VO). Si la pantalla se ve con cuadrados negros, girá el potenciómetro hasta que el texto se lea.</p>
+    <figure class="figura-circuito"><img src="imagenes/tink-3.1-lcd.png" alt="Captura de Tinkercad: LCD 16x2 conectado al Arduino"><figcaption>RS 12, E 11, D4–D7 en 5, 4, 3, 2; VO al potenciómetro de contraste.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LiquidCrystal.h&gt;
+
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("Hola Arduino");
+}
+
+void loop() {
+  // El mensaje queda fijo; no hace falta repetirlo.
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> la primera fila del LCD muestra <strong>Hola Arduino</strong> y la segunda queda vacía.</div>
+    <div class="nota"><strong>Si no funciona:</strong> revisá el orden de los pines en <code class="inline">LiquidCrystal lcd(12, 11, 5, 4, 3, 2)</code>: RS, E, D4, D5, D6, D7. Si no se ve nada, ajustá el contraste y verificá que RW esté a GND.</div>
+    <p><a href="index.html#ard-lcd1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-lcd2">
+    <h3>3.2 · Cursor y limpieza <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> mover el cursor a una coordenada exacta y borrar la pantalla sin perder la conexión.</p>
+    <p><strong>Materiales:</strong> el mismo LCD de 3.1, con el potenciómetro de contraste.</p>
+    <h4>Conexión</h4>
+    <p>Usá exactamente la misma conexión de 3.1. No cambies los cables: solo cambia el sketch.</p>
+    <figure class="figura-circuito"><img src="imagenes/tink-3.2-lcd.png" alt="Captura de Tinkercad: LCD mostrando un mensaje y el cursor"><figcaption>Misma conexión que 3.1; <code class="inline">setCursor(3, 1)</code> escribe en la columna 3 de la fila 1.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LiquidCrystal.h&gt;
+
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup() {
+  lcd.begin(16, 2);
+
+  lcd.print("Listo");
+  delay(1000);
+
+  lcd.clear();
+  lcd.setCursor(3, 1);
+  lcd.print("Fin");
+}
+
+void loop() {
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> durante 1 segundo se lee <strong>Listo</strong> en la primera fila; después la pantalla se limpia y aparece <strong>Fin</strong> en la segunda fila, empezando en la columna 3.</div>
+    <div class="nota"><strong>Si no funciona:</strong> recordá que <code class="inline">setCursor(columna, fila)</code> recibe primero la columna y después la fila, y que las dos empiezan en 0. Si <strong>Fin</strong> aparece en otro lugar, revisá esos dos números.</div>
+    <p><a href="index.html#ard-lcd2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-lcd3">
+    <h3>3.3 · Mostrar una lectura <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> combinar una entrada analógica con una salida LCD y actualizar el valor sin dejar dígitos viejos en la pantalla.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, LCD 16x2, potenciómetro de contraste, segundo potenciómetro para la lectura.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>LCD igual que en 3.1: RS 12, E 11, D4–D7 en 5, 4, 3, 2; VO al potenciómetro de contraste.</li>
+      <li>Segundo potenciómetro: extremos a <code class="inline">5V</code> y <code class="inline">GND</code>; wiper a <code class="inline">A0</code>.</li>
+      <li>No confundas los dos potenciómetros: uno regula el contraste y el otro entrega la lectura.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-3.3-lcd.png" alt="Captura de Tinkercad: LCD mostrando una lectura analógica"><figcaption>LCD como en 3.1; segundo potenciómetro en A0.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LiquidCrystal.h&gt;
+
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+const int POT = A0;
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.setCursor(0, 0);
+  lcd.print("Valor:");
+}
+
+void loop() {
+  int valor = analogRead(POT);
+
+  lcd.setCursor(0, 1);
+  lcd.print("                "); // borra la línea anterior
+  lcd.setCursor(0, 1);
+  lcd.print(valor);
+
+  delay(300);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> la primera fila dice <strong>Valor:</strong> y la segunda muestra un número que cambia entre 0 y 1023 al girar el potenciómetro.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si quedan números viejos, es porque no se borró la línea con los 16 espacios. Si el LCD muestra basura, revisá el contraste y la conexión de D4–D7.</div>
+    <p><a href="index.html#ard-lcd3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+</section>
+
+<section id="matriz">
+  <h2 class="seccion">4. Matriz 8x8 · coordenadas y animación</h2>
+  <div class="card">
+    <p class="consigna">La matriz 8x8 con MAX7219 <strong>no está disponible en Tinkercad Circuits</strong>. Estas tres actividades se hacen con hardware real. Para practicar la misma lógica en Tinkercad, usá la alternativa con 8 LEDs y un registro de desplazamiento 74HC595 que se explica al final de la sección.</p>
+    <div class="concept"><strong>Idea clave:</strong> la matriz tiene 8 filas y 8 columnas. La biblioteca <code class="inline">LedControl</code> maneja el MAX7219 por SPI y permite encender un LED con <code class="inline">setLed(dirección, fila, columna, estado)</code>. Las filas y columnas van de 0 a 7.</div>
+  </div>
+
+  <article class="card" id="ard-mat1">
+    <h3>4.1 · Un punto en la matriz <span class="badge badge-hard">⚠️ Hardware real</span> <span class="badge badge-alt">🔁 Alternativa</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> encender una coordenada exacta y comprobar que el origen (0,0) está arriba a la izquierda.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, módulo matriz 8x8 con MAX7219, cables.</p>
+    <h4>Conexión</h4>
+    <div class="tabla"><table>
+      <thead><tr><th>Pin del módulo</th><th>Arduino</th></tr></thead>
+      <tbody>
+        <tr><td>VCC</td><td>5 V</td></tr>
+        <tr><td>GND</td><td>GND</td></tr>
+        <tr><td>DIN</td><td>D11</td></tr>
+        <tr><td>CS / LOAD</td><td>D10</td></tr>
+        <tr><td>CLK</td><td>D13</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="figura-circuito"><img src="diagramas/matriz.svg" alt="Esquema de conexión de la matriz 8x8 MAX7219"><figcaption>DIN D11, CS D10, CLK D13, 5 V y GND. El patrón iluminado es ilustrativo; el código enciende la fila 3, columna 3.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LedControl.h&gt;
+
+LedControl matriz = LedControl(11, 13, 10, 1);
+
+void setup() {
+  matriz.shutdown(0, false); // enciende el módulo
+  matriz.setIntensity(0, 8); // brillo de 0 a 15
+  matriz.clearDisplay(0);
+
+  matriz.setLed(0, 3, 3, true); // fila 3, columna 3
+}
+
+void loop() {
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> queda encendido un solo LED, en la fila 3 y la columna 3 (cerca del centro).</div>
+    <div class="nota"><strong>Si no funciona:</strong> verificá que <code class="inline">LedControl(11, 13, 10, 1)</code> respete el orden DIN, CLK, CS. Si toda la matriz queda apagada, revisá 5 V, GND y que <code class="inline">shutdown(0, false)</code> esté presente.</div>
+    <p><a href="index.html#ard-mat1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-mat2">
+    <h3>4.2 · Dibujar una figura <span class="badge badge-hard">⚠️ Hardware real</span> <span class="badge badge-alt">🔁 Alternativa</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> encender varias coordenadas para formar un bloque de 3 filas por 2 columnas y practicar la lectura de coordenadas.</p>
+    <p><strong>Materiales:</strong> los mismos de 4.1.</p>
+    <h4>Conexión</h4>
+    <p>Usá la misma conexión de 4.1: VCC 5 V, GND, DIN D11, CS D10, CLK D13.</p>
+    <figure class="figura-circuito"><img src="diagramas/matriz.svg" alt="Esquema de conexión de la matriz 8x8 MAX7219"><figcaption>La figura se dibuja encendiendo coordenadas individuales con <code class="inline">setLed</code>. El patrón de la imagen es ilustrativo; el código dibuja el bloque de 3x2.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LedControl.h&gt;
+
+LedControl matriz = LedControl(11, 13, 10, 1);
+
+void setup() {
+  matriz.shutdown(0, false);
+  matriz.setIntensity(0, 8);
+  matriz.clearDisplay(0);
+
+  matriz.setLed(0, 1, 3, true);
+  matriz.setLed(0, 1, 4, true);
+  matriz.setLed(0, 2, 3, true);
+  matriz.setLed(0, 2, 4, true);
+  matriz.setLed(0, 3, 3, true);
+  matriz.setLed(0, 3, 4, true);
+}
+
+void loop() {
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> se ve un rectángulo vertical de 3 filas por 2 columnas, ubicado entre las filas 1 y 3 y las columnas 3 y 4.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si la figura aparece espejada, el módulo está montado al revés o la coordenada de columna se cuenta desde el otro extremo. No es un error de código: cambiá la orientación física o ajustá las columnas.</div>
+    <p><a href="index.html#ard-mat2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-mat3">
+    <h3>4.3 · Animación con for <span class="badge badge-hard">⚠️ Hardware real</span> <span class="badge badge-alt">🔁 Alternativa</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> recorrer las 8 columnas con un <code class="inline">for</code> y animar un punto de izquierda a derecha.</p>
+    <p><strong>Materiales:</strong> los mismos de 4.1.</p>
+    <h4>Conexión</h4>
+    <p>Misma conexión de 4.1. La única diferencia está en el <code class="inline">loop()</code>.</p>
+    <figure class="figura-circuito"><img src="diagramas/matriz.svg" alt="Esquema de conexión de la matriz 8x8 MAX7219"><figcaption>El barrido usa la fila 3 y recorre las columnas 0 a 7. El patrón de la imagen es ilustrativo; el código muestra un solo punto por vez.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;LedControl.h&gt;
+
 LedControl matriz = LedControl(11, 13, 10, 1);
 
 void setup() {
@@ -81,61 +491,446 @@ void setup() {
 
 void loop() {
   for (int x = 0; x &lt; 8; x = x + 1) {
-    matriz.setLed(0, 3, x, true);   // fila 3, columna x
+    matriz.clearDisplay(0);
+    matriz.setLed(0, 3, x, true);
     delay(100);
-    matriz.setLed(0, 3, x, false);
   }
-}</pre>
-      <div class="nota"><strong>Alternativa en Tinkercad:</strong> si querés practicar el barrido sin el módulo, armá 8 LEDs con resistencias de 220 Ω y un registro de desplazamiento <code class="inline">74HC595</code>. Usá <code class="inline">shiftOut()</code> para recorrer un bit de izquierda a derecha; la lógica del <code class="inline">for</code> es la misma que en la actividad 4.3.</div>
-    </div>
 
-    <div class="card">
-      <h3>DHT11 real · actividad <code class="inline">ard-sen2</code></h3>
-      <p>El DHT11 entrega temperatura y humedad por un pin de datos digital. Necesita la librería <code class="inline">DHT.h</code>, que Tinkercad no permite cargar. En Tinkercad se reemplaza por TMP36; en hardware real se conecta así:</p>
-      <figure class="figura-circuito"><img src="diagramas/dht.svg" alt="Conexión del sensor DHT11 con DATA en D2 y resistencia pull-up"><figcaption>VCC a 5 V, GND y DATA en D2 con resistencia pull-up de 4,7 kΩ.</figcaption></figure>
-      <div class="tabla"><table>
-        <thead><tr><th>Pin DHT11</th><th>Conexión</th></tr></thead>
-        <tbody>
-          <tr><td>VCC</td><td>5 V</td></tr>
-          <tr><td>GND</td><td>GND</td></tr>
-          <tr><td>DATA</td><td>D2 con resistencia pull-up de 4,7 kΩ a 5 V</td></tr>
-        </tbody>
-      </table></div>
-      <pre class="codigo">#include &lt;DHT.h&gt;
-DHT dht(2, DHT11);
+  matriz.clearDisplay(0);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> un punto recorre la fila 3 desde la columna 0 hasta la 7, a 100 ms por paso, y después la matriz queda apagada.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el punto no avanza, revisá que <code class="inline">x</code> aumente y que <code class="inline">clearDisplay(0)</code> esté dentro del <code class="inline">for</code>. Si se ven varios puntos, falta limpiar antes de encender el siguiente.</div>
+    <p><a href="index.html#ard-mat3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <div class="card">
+    <h3>Alternativa en Tinkercad: 8 LEDs con 74HC595</h3>
+    <p>Si querés practicar la misma idea sin el módulo MAX7219, armá 8 LEDs con resistencias de 220 Ω conectados a las salidas del registro <code class="inline">74HC595</code>. El registro recibe datos por <code class="inline">DS</code> (D11), reloj por <code class="inline">SHCP</code> (D13) y latch por <code class="inline">STCP</code> (D10).</p>
+    <p>La lógica del <code class="inline">for</code> es la misma: recorrés una posición, encendés un bit con <code class="inline">shiftOut()</code> y esperás 100 ms. No es una matriz de 8x8, pero practica el barrido y la comunicación serie del MAX7219.</p>
+    <div class="nota"><strong>Importante:</strong> el 74HC595 no reemplaza al MAX7219. Solo sirve como práctica de desplazamiento; para la entrega de 4.1 a 4.3 usá el módulo real o la simulación equivalente que indique el docente.</div>
+  </div>
+</section>
+
+<section id="sensores">
+  <h2 class="seccion">5. Sensores · luz, temperatura y distancia</h2>
+
+  <article class="card" id="ard-sen1">
+    <h3>5.1 · Sensor de luz LDR <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> armar un divisor de tensión con una LDR y encender un LED cuando hay poca luz.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, fotorresistencia LDR, resistencia de 10 kΩ, LED, resistencia de 220 Ω.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li><code class="inline">5V</code> → LDR → nodo de unión → <code class="inline">A1</code>.</li>
+      <li>Desde el nodo de unión → resistencia de 10 kΩ → <code class="inline">GND</code>.</li>
+      <li><code class="inline">D13</code> → 220 Ω → ánodo del LED; cátodo → <code class="inline">GND</code>.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-5.1-ldr.png" alt="Captura de Tinkercad: LDR conectada a A1 y LED en D13"><figcaption>5 V → LDR → A1 → 10 kΩ → GND; LED indicador en D13.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int LDR = A1;
+const int LED = 13;
 
 void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int luz = analogRead(LDR);
+  Serial.println(luz);
+
+  if (luz &lt; 300) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(200);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> al tapar la LDR, la lectura baja y el LED se enciende; con luz ambiente queda apagado. El umbral de 300 se puede ajustar.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si la lectura es siempre 0 o 1023, revisá el divisor: la LDR y la resistencia de 10 kΩ deben formar un divisor con el punto medio en A1. Si el LED se enciende al revés, invertí la condición o cambiá la posición de la LDR y la resistencia.</div>
+    <p><a href="index.html#ard-sen1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-sen2">
+    <h3>5.2 · Temperatura con float <span class="badge badge-tink">✅ TMP36 en Tinkercad</span> <span class="badge badge-hard">⚠️ DHT11 real</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> convertir una lectura analógica en una temperatura con decimales y activar un LED cuando supera los 25 °C.</p>
+    <p><strong>Materiales en Tinkercad:</strong> Arduino Uno, sensor TMP36, LED, resistencia de 220 Ω. <strong>En hardware real:</strong> DHT11, resistencia pull-up de 4,7 kΩ, LED y 220 Ω.</p>
+    <h4>Conexión en Tinkercad (TMP36)</h4>
+    <ul class="lista-codigo">
+      <li>Patita 1 del TMP36 (lado plano hacia vos, izquierda) → <code class="inline">5V</code>.</li>
+      <li>Patita 2 (central) → <code class="inline">A2</code>.</li>
+      <li>Patita 3 (derecha) → <code class="inline">GND</code>.</li>
+      <li><code class="inline">D13</code> → 220 Ω → ánodo del LED; cátodo → <code class="inline">GND</code>.</li>
+    </ul>
+    <h4>Conexión real (DHT11)</h4>
+    <ul class="lista-codigo">
+      <li>VCC → <code class="inline">5V</code>; GND → <code class="inline">GND</code>; DATA → <code class="inline">D2</code>.</li>
+      <li>Resistencia de 4,7 kΩ entre DATA y 5 V (pull-up).</li>
+      <li>Si usás un módulo DHT11 con placa, normalmente ya trae la pull-up: conectá solo VCC, GND y DATA.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="diagramas/dht.svg" alt="Esquema del DHT11 real; en Tinkercad se usa un TMP36 en A2"><figcaption>DHT11 real: DATA en D2 con pull-up. En Tinkercad usá TMP36 en A2.</figcaption></figure>
+    <h4>Sketch para Tinkercad (TMP36)</h4>
+<pre class="codigo">const int SENSOR = A2;
+const int LED = 13;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lectura = analogRead(SENSOR);
+  float voltaje = lectura * 5.0 / 1023.0;
+  float temperatura = (voltaje - 0.5) * 100.0;
+
+  Serial.print("Temperatura: ");
+  Serial.print(temperatura);
+  Serial.println(" C");
+
+  if (temperatura &gt; 25) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+
+  delay(1000);
+}</pre>
+    <h4>Sketch para hardware real (DHT11)</h4>
+<pre class="codigo">#include &lt;DHT.h&gt;
+
+DHT dht(2, DHT11);
+const int LED = 13;
+
+void setup() {
+  pinMode(LED, OUTPUT);
   Serial.begin(9600);
   dht.begin();
 }
 
 void loop() {
   float temperatura = dht.readTemperature();
-  Serial.print("Temp: ");
-  Serial.println(temperatura);
-  if (temperatura &gt; 25) { digitalWrite(13, HIGH); }
-  else { digitalWrite(13, LOW); }
+
+  Serial.print("Temperatura: ");
+  Serial.print(temperatura);
+  Serial.println(" C");
+
+  if (temperatura &gt; 25) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+
   delay(1000);
 }</pre>
-      <div class="concept">Si comprás un módulo DHT11 ya soldado a una placa, normalmente incluye la resistencia pull-up y un capacitor; en ese caso conectá solo VCC, GND y DATA.</div>
-    </div>
-  </section>
+    <div class="okbox"><strong>Resultado esperado:</strong> el Monitor Serie muestra la temperatura con un decimal; si supera 25 °C, el LED se enciende. En Tinkercad podés calentar el TMP36 con el control de temperatura del sensor.</div>
+    <div class="nota"><strong>Si no funciona:</strong> en Tinkercad no cargues <code class="inline">DHT.h</code>: no está disponible. Usá el TMP36 y la fórmula <code class="inline">(lectura * 5.0 / 1023 - 0.5) * 100</code>. Si la temperatura da valores absurdos, revisá que el TMP36 esté en A2 y alimentado con 5 V.</div>
+    <p><a href="index.html#ard-sen2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
 
-  <section id="pasos">
-    <h2 class="seccion">Cómo trabajar en Tinkercad</h2>
-    <div class="card">
-      <ol class="lista-codigo">
-        <li>Entrá a <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a> y presioná <strong>Nuevo circuito</strong>.</li>
-        <li>Arrastrá un <strong>Arduino Uno</strong> al espacio de trabajo.</li>
-        <li>Buscá los componentes en el panel izquierdo y conectalos según la tabla de arriba. Usá el modo fotografía para ver los pines con claridad.</li>
-        <li>Presioná <strong>Código</strong>, elegí <strong>Texto</strong> y pegá el sketch de la ejercitación. Si usás LCD, agregá la librería <code class="inline">LiquidCrystal</code> desde el botón de librerías.</li>
-        <li>Presioná <strong>Iniciar simulación</strong>. Abrí el <strong>Monitor serie</strong> cuando el ejercicio use <code class="inline">Serial.print()</code>.</li>
-        <li>Cuando funcione, armá el circuito real con la tabla de conexiones de la guía y cargá el mismo sketch desde el IDE de Arduino.</li>
-      </ol>
-      <div class="nota"><strong>Diferencias a tener en cuenta:</strong> la simulación puede ir más lenta que el hardware real, los botones no rebote como los físicos y las librerías disponibles son limitadas. Por eso la matriz y el DHT11 se trabajan con componentes reales siguiendo los esquemas de conexión.</div>
-    </div>
-  </section>
+  <article class="card" id="ard-sen3">
+    <h3>5.3 · Ultrasónido y promedio <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> medir distancia con el HC-SR04, repetir tres mediciones, descartar ecos inválidos y promediar las válidas.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, sensor HC-SR04, cables.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li><code class="inline">VCC</code> → <code class="inline">5V</code>; <code class="inline">GND</code> → <code class="inline">GND</code>.</li>
+      <li><code class="inline">TRIG</code> → <code class="inline">D9</code>; <code class="inline">ECHO</code> → <code class="inline">D10</code>.</li>
+      <li>En hardware real con placa de 3,3 V, poné un divisor de tensión en ECHO; el Arduino Uno tolera 5 V, pero el divisor es buena práctica.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-5.3-ultrasonido.png" alt="Captura de Tinkercad: sensor ultrasónico HC-SR04"><figcaption>VCC 5 V, GND, TRIG D9 y ECHO D10.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int TRIG = 9;
+const int ECHO = 10;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+float medirDistancia() {
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  long duracion = pulseIn(ECHO, HIGH, 30000UL);
+
+  if (duracion == 0) {
+    return -1;
+  }
+
+  return duracion * 0.0343 / 2.0;
+}
+
+void loop() {
+  float suma = 0;
+  int validas = 0;
+
+  for (int i = 0; i &lt; 3; i++) {
+    float distancia = medirDistancia();
+
+    if (distancia &gt; 0) {
+      suma = suma + distancia;
+      validas = validas + 1;
+    }
+
+    delay(60);
+  }
+
+  if (validas &gt; 0) {
+    float promedio = suma / validas;
+    Serial.print("Distancia: ");
+    Serial.print(promedio);
+    Serial.println(" cm");
+  } else {
+    Serial.println("Sin eco");
+  }
+
+  delay(500);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el Monitor Serie muestra una distancia en centímetros que cambia al mover un objeto frente al sensor. Si no hay eco, muestra <strong>Sin eco</strong> en vez de un valor falso.</div>
+    <div class="nota"><strong>Si no funciona:</strong> revisá TRIG/ECHO invertidos y que el sensor esté alimentado con 5 V. Si el valor salta mucho, promediá más lecturas o alejá el sensor de superficies blandas. El timeout de <code class="inline">pulseIn</code> evita que el programa quede bloqueado para siempre.</div>
+    <p><a href="index.html#ard-sen3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+</section>
+
+<section id="robotica">
+  <h2 class="seccion">6. Robótica · servo, motor y estados</h2>
+
+  <article class="card" id="ard-rob1">
+    <h3>6.1 · Mover un servo <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> controlar la posición angular de un servomotor con la biblioteca <code class="inline">Servo.h</code>.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, micro servo SG90.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Cable marrón o negro → <code class="inline">GND</code>.</li>
+      <li>Cable rojo → <code class="inline">5V</code>.</li>
+      <li>Cable naranja o amarillo (señal) → <code class="inline">D9</code>.</li>
+      <li>En hardware real, alimentá el servo con una fuente de 5 V aparte y uní su GND con el de la Arduino. No lo alimentes del pin 5 V si el servo va a hacer fuerza.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="imagenes/tink-6.1-servo.png" alt="Captura de Tinkercad: servomotor en 90 y 180 grados"><figcaption>Señal en D9, 5 V y GND común.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;Servo.h&gt;
+
+Servo servo;
+const int PIN_SERVO = 9;
+
+void setup() {
+  servo.attach(PIN_SERVO);
+}
+
+void loop() {
+  servo.write(0);
+  delay(500);
+  servo.write(180);
+  delay(500);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el brazo del servo va a 0°, espera medio segundo, va a 180° y vuelve a empezar.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el servo tiembla o la placa se reinicia, está consumiendo demasiado para el regulador de la Arduino. Usá una fuente externa de 5 V y GND común. Si no se mueve, revisá que la señal esté en D9.</div>
+    <p><a href="index.html#ard-rob1">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-rob2">
+    <h3>6.2 · Motor en un sentido y freno <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> usar el driver L293D para controlar la dirección y la velocidad de un motor DC, y detenerlo con PWM en 0.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, driver L293D, motor DC, fuente externa de 5–12 V.</p>
+    <h4>Conexión</h4>
+    <div class="tabla"><table>
+      <thead><tr><th>Pin del L293D</th><th>Conexión</th></tr></thead>
+      <tbody>
+        <tr><td>1 · EN1</td><td>D9 (PWM)</td></tr>
+        <tr><td>2 · IN1</td><td>D7</td></tr>
+        <tr><td>7 · IN2</td><td>D8</td></tr>
+        <tr><td>3 · OUT1</td><td>Un borne del motor</td></tr>
+        <tr><td>6 · OUT2</td><td>Otro borne del motor</td></tr>
+        <tr><td>4 y 5 · GND</td><td>GND común</td></tr>
+        <tr><td>8 · VCC2</td><td>Fuente externa del motor (+)</td></tr>
+        <tr><td>16 · VCC1</td><td>5 V de la Arduino</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Masa común:</strong> el negativo de la fuente externa y el GND de la Arduino deben estar unidos. Sin esa unión, el L293D no recibe una referencia válida y el motor no gira bien.</p>
+    <figure class="figura-circuito"><img src="diagramas/motor.svg" alt="Esquema de conexión del driver L293D con motor DC"><figcaption>IN1 D7, IN2 D8, ENABLE D9; fuente externa para el motor y GND común.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int IN1 = 7;
+const int IN2 = 8;
+const int ENA = 9;
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(ENA, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 200);
+  delay(2000);
+
+  analogWrite(ENA, 0);
+  delay(1000);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el motor gira en un sentido a velocidad alta durante 2 segundos y se detiene 1 segundo. Después vuelve a girar.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el motor no gira, revisá VCC2, la masa común y que <code class="inline">EN1</code> esté en D9. Si gira al revés, invertí IN1 e IN2. Si se reinicia la Arduino, el motor está tomando corriente de la placa: usá fuente externa.</div>
+    <p><a href="index.html#ard-rob2">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-rob3">
+    <h3>6.3 · Robot con dos estados <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> implementar una máquina de estados: cada pulsación cambia entre dos posiciones del servo y lo mantiene aunque sueltes el botón.</p>
+    <p><strong>Materiales:</strong> Arduino Uno, pulsador, micro servo SG90.</p>
+    <h4>Conexión</h4>
+    <ul class="lista-codigo">
+      <li>Pulsador entre <code class="inline">D2</code> y <code class="inline">GND</code>, con <code class="inline">INPUT_PULLUP</code>.</li>
+      <li>Servo: marrón → GND, rojo → 5 V, naranja → <code class="inline">D9</code>.</li>
+      <li>En hardware real, servo con fuente externa de 5 V y GND común.</li>
+    </ul>
+    <figure class="figura-circuito"><img src="diagramas/robot.svg" alt="Esquema de conexión del botón y el servo para el robot de dos estados"><figcaption>Botón en D2 con INPUT_PULLUP; servo en D9.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">#include &lt;Servo.h&gt;
+
+Servo servo;
+const int BOTON = 2;
+const int PIN_SERVO = 9;
+
+int estado = 0;
+int botonAnterior = HIGH;
+
+void setup() {
+  pinMode(BOTON, INPUT_PULLUP);
+  servo.attach(PIN_SERVO);
+  servo.write(45);
+}
+
+void loop() {
+  int boton = digitalRead(BOTON);
+
+  // Detecta el momento en que el botón pasa de suelto a presionado.
+  if (boton == LOW &amp;&amp; botonAnterior == HIGH) {
+    estado = 1 - estado;
+    delay(40); // antirrebote simple
+  }
+
+  botonAnterior = boton;
+
+  if (estado == 1) {
+    servo.write(135);
+  } else {
+    servo.write(45);
+  }
+
+  delay(15);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> al presionar el botón una vez, el servo pasa de 45° a 135° y se queda ahí. Al volver a presionar, vuelve a 45°. No vuelve solo al soltar.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si el servo vuelve a 45° al soltar, no estás guardando el estado: revisá que <code class="inline">estado</code> y <code class="inline">botonAnterior</code> estén declarados fuera de <code class="inline">loop()</code>. En hardware real, el <code class="inline">delay(40)</code> ayuda con el rebote, pero un pulsador viejo puede necesitar 50 ms.</div>
+    <p><a href="index.html#ard-rob3">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <article class="card" id="ard-rob4">
+    <h3>6.4 · Invertir giro y comparar velocidades <span class="badge badge-tink">✅ Tinkercad</span></h3>
+    <p class="consigna"><strong>Objetivo:</strong> invertir la dirección del motor cambiando IN1 e IN2, y comparar el comportamiento con dos valores de PWM.</p>
+    <p><strong>Materiales:</strong> los mismos de 6.2: Arduino Uno, L293D, motor DC y fuente externa.</p>
+    <h4>Conexión</h4>
+    <p>Usá la misma conexión de 6.2. La diferencia está en el programa: ahora se invierten IN1 e IN2 y se prueban dos velocidades.</p>
+    <figure class="figura-circuito"><img src="imagenes/tink-6.4-dc-motor.png" alt="Captura de Tinkercad: motor DC con driver L293D"><figcaption>IN1 D7, IN2 D8, ENABLE D9; fuente externa y GND común.</figcaption></figure>
+    <h4>Sketch completo</h4>
+<pre class="codigo">const int IN1 = 7;
+const int IN2 = 8;
+const int ENA = 9;
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(ENA, OUTPUT);
+}
+
+void loop() {
+  // Adelante, velocidad alta.
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 180);
+  delay(2000);
+
+  // Freno.
+  analogWrite(ENA, 0);
+  delay(1000);
+
+  // Atrás.
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  analogWrite(ENA, 180);
+  delay(2000);
+
+  // Freno.
+  analogWrite(ENA, 0);
+  delay(1000);
+
+  // Adelante, velocidad baja.
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  analogWrite(ENA, 100);
+  delay(2000);
+
+  analogWrite(ENA, 0);
+  delay(1000);
+}</pre>
+    <div class="okbox"><strong>Resultado esperado:</strong> el motor gira adelante rápido, frena, gira atrás rápido, frena y vuelve a girar adelante más lento. La diferencia entre 180 y 100 se nota en la velocidad.</div>
+    <div class="nota"><strong>Si no funciona:</strong> si no invierte, revisá que IN1 e IN2 estén realmente cruzados. Si el motor se detiene de golpe, es el freno del L293D; si querés que siga por inercia, poné <code class="inline">ENA</code> en 0 sin cambiar la dirección. No alimentes el motor desde el pin 5 V de la Arduino.</div>
+    <p><a href="index.html#ard-rob4">Ver el enunciado en la ejercitación ↗</a></p>
+  </article>
+
+  <div class="card">
+    <h3>Tabla de verdad del L293D</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>EN1</th><th>IN1</th><th>IN2</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>0</td><td>Gira en un sentido</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>Gira en el sentido contrario</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>Freno (ambas salidas en bajo)</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>Freno (ambas salidas en alto)</td></tr>
+        <tr><td>0</td><td>X</td><td>X</td><td>Motor libre (sin energía)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="concept"><strong>Regla de oro:</strong> <code class="inline">EN1</code> controla la energía (PWM) e <code class="inline">IN1/IN2</code> controlan el sentido. Si <code class="inline">EN1 = 0</code>, el motor queda libre aunque IN1 e IN2 estén en alto.</div>
+  </div>
+</section>
+
+<section id="limites">
+  <h2 class="seccion">Límites de Tinkercad y alternativas</h2>
+  <div class="card">
+    <p class="consigna">Tinkercad Circuits es excelente para practicar lógica, conexiones y código, pero no reemplaza todo el hardware real. Estas son las diferencias que tenés que tener presentes:</p>
+    <ul class="lista-codigo">
+      <li><strong>Matriz 8x8 MAX7219:</strong> no está en la biblioteca de componentes. Se trabaja con hardware real o con la alternativa de 8 LEDs y 74HC595.</li>
+      <li><strong>DHT11:</strong> la librería <code class="inline">DHT.h</code> no está disponible. En Tinkercad se reemplaza por un TMP36 en A2; el DHT11 se usa en hardware real.</li>
+      <li><strong>Servo:</strong> la simulación no reproduce el consumo real. Un SG90 puede pedir más corriente que la salida de 5 V de la placa; en hardware real usá fuente externa y masa común.</li>
+      <li><strong>Motor DC:</strong> Tinkercad no muestra caídas de tensión ni corriente de arranque. En hardware real, el L293D necesita VCC2 con fuente externa, masa común y, si el motor genera ruido, un capacitor de 100 nF entre sus bornes.</li>
+      <li><strong>Botones:</strong> en Tinkercad no rebotan. En hardware real agregá un antirrebote por software (20–50 ms) o un capacitor de 100 nF.</li>
+      <li><strong>HC-SR04:</strong> en hardware real revisá la tensión de ECHO; si usás una placa de 3,3 V, poné un divisor de tensión.</li>
+    </ul>
+    <div class="nota"><strong>Criterio de entrega:</strong> una actividad está terminada cuando el circuito está bien conectado, el sketch compila sin errores y la simulación (o el montaje real) produce exactamente el resultado esperado. Una captura de pantalla del circuito y del Monitor Serie ayuda a documentar el trabajo.</div>
+  </div>
+</section>
+
+<section id="pasos">
+  <h2 class="seccion">Cómo trabajar en Tinkercad</h2>
+  <div class="card">
+    <ol class="lista-codigo">
+      <li>Entrá a <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a> y presioná <strong>Nuevo circuito</strong>.</li>
+      <li>Arrastrá un <strong>Arduino Uno</strong> al espacio de trabajo.</li>
+      <li>Buscá los componentes en el panel izquierdo y conectalos siguiendo la tabla de cada actividad. Usá el modo fotografía para ver los pines con claridad.</li>
+      <li>Presioná <strong>Código</strong>, elegí <strong>Texto</strong> y pegá el sketch completo de la actividad. Si usás LCD, agregá la librería <code class="inline">LiquidCrystal</code> desde el botón de librerías.</li>
+      <li>Presioná <strong>Iniciar simulación</strong>. Abrí el <strong>Monitor Serie</strong> cuando el ejercicio use <code class="inline">Serial.print()</code>.</li>
+      <li>Compará con el <strong>resultado esperado</strong>. Si algo falla, revisá primero la conexión y después el código: la mayoría de los errores están en un cable mal puesto, una polaridad invertida o una masa sin conectar.</li>
+      <li>Cuando funcione, armá el circuito real con la tabla de conexiones de la guía y cargá el mismo sketch desde el IDE de Arduino.</li>
+    </ol>
+    <div class="nota"><strong>Consejo de robótica:</strong> antes de conectar un motor o un servo, desconectá la alimentación, revisá la polaridad y asegurate de que la masa sea común. Después encendé primero la Arduino y por último la fuente del motor. Para apagar, hacé el orden inverso.</div>
+  </div>
+</section>
+
 </main>
+
 <footer>
   <p>Diseñado por la profesora Alejandra Moreira</p>
 </footer>
